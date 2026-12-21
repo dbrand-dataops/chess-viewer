@@ -54,3 +54,7 @@ Moves can use letters (`Nf6`) or chess symbols (`♘f6`). If a file contains an 
 ## Settings
 
 The default game, games folder, key bindings, colours and board size are at the top of `chess_viewer.py`.
+
+## Licence
+
+Copyright (C) 2026 David Brand. Released under the GNU General Public License, version 3 or later. See [LICENSE](LICENSE).

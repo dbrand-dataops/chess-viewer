@@ -15,6 +15,9 @@ First time setup, in this folder:
 Adding games: put a .txt or .pgn file of standard notation in the games folder.
 Header lines such as [White "Name"] are optional, and one file may hold many
 games. Moves may use letters (Nf6) or chess symbols (♘f6).
+
+Copyright (C) 2026 David Brand
+Licence: GNU General Public License, version 3 or later. See LICENSE.
 """
 
 import io
