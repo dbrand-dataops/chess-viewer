@@ -82,6 +82,12 @@ class Game:
             return event or self.source.stem.replace("_", " ")
         return f"{players} ({event})" if event else players
 
+    @property
+    def date(self):
+        """The date as 2026.12.03, or nothing if the file does not give one."""
+        date = self.headers.get("Date", "")
+        return "" if "?" in date else date
+
 
 def read_games(path):
     """Return every game found in a text file."""
@@ -297,7 +303,7 @@ class Picker:
         entry = tk.Entry(window, textvariable=self.query, bg=PANEL, fg=TEXT,
                          insertbackground=TEXT, relief="flat", font=("TkDefaultFont", 12))
         entry.pack(fill="x", ipady=5)
-        self.list = tk.Listbox(window, width=70, height=16, bg=PANEL, fg=TEXT, bd=0,
+        self.list = tk.Listbox(window, width=84, height=16, bg=PANEL, fg=TEXT, bd=0,
                                highlightthickness=0, selectbackground=LIGHT_MOVED,
                                selectforeground="#1d1d1d", activestyle="none",
                                exportselection=False, font=("TkDefaultFont", 11))
@@ -306,7 +312,7 @@ class Picker:
         if failed:
             note += "\nNo game found in: " + ", ".join(failed)
         tk.Label(window, text=note, bg=BACKGROUND, fg=MUTED, justify="left",
-                 wraplength=560).pack(anchor="w")
+                 wraplength=660).pack(anchor="w")
 
         self.query.trace_add("write", lambda *args: self.refresh())
         entry.bind("<Down>", lambda event: self.step(1))
@@ -324,8 +330,9 @@ class Picker:
         words = self.query.get().lower().split()
         self.shown, rows = [], []
         for game in self.games:
-            row = (f"{game.title}   {game.headers.get('Result', '*')}   "
-                   f"[{game.source.name}]")
+            row = "   ".join(filter(None, (
+                game.title, game.headers.get("Result", "*"), game.date,
+                f"[{game.source.name}]")))
             if all(word in row.lower() for word in words):
                 self.shown.append(game)
                 rows.append(row)
